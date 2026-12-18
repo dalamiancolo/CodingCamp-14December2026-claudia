@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Apply saved theme before first paint to prevent flash -->
+    <script>
+      (function () {
+        var theme = localStorage.getItem("dashboard_theme");
+        if (theme === "dark") document.documentElement.classList.add("dark-mode");
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════ -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="app-brand">
+          <span class="brand-icon">📋</span>
+          <span class="brand-name">Life Dashboard</span>
+        </div>
+        <button id="theme-toggle" class="btn btn-icon" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- ═══════════════════════════════════════
+           GREETING SECTION
+      ═══════════════════════════════════════ -->
+      <section class="card greeting-section" id="greeting-section" aria-label="Greeting">
+        <div class="greeting-left">
+          <p class="greeting-text" id="greeting-text">Good Morning</p>
+          <div class="greeting-name-wrapper">
+            <h1 class="greeting-name" id="greeting-name">User</h1>
+            <button class="btn btn-icon btn-sm" id="edit-name-btn" aria-label="Edit name" title="Edit your name">✏️</button>
+          </div>
+          <div class="greeting-name-edit hidden" id="greeting-name-edit">
+            <input
+              type="text"
+              id="name-input"
+              class="input-field input-sm"
+              placeholder="Enter your name…"
+              maxlength="40"
+              aria-label="Your display name"
+            />
+            <button class="btn btn-primary btn-sm" id="save-name-btn">Save</button>
+            <button class="btn btn-secondary btn-sm" id="cancel-name-btn">Cancel</button>
+          </div>
+        </div>
+        <div class="greeting-right">
+          <p class="greeting-time" id="greeting-time">00:00:00 AM</p>
+          <p class="greeting-date" id="greeting-date">Saturday, 19 December 2026</p>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           MIDDLE ROW: TIMER + TO-DO LIST
+      ═══════════════════════════════════════ -->
+      <div class="middle-row">
+
+        <!-- FOCUS TIMER -->
+        <section class="card timer-section" aria-label="Focus Timer">
+          <h2 class="section-title">🎯 Focus Timer</h2>
+          <div class="timer-display" id="timer-display" aria-live="polite" aria-atomic="true">
+            25:00
+          </div>
+          <div class="timer-status" id="timer-status">Ready</div>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="timer-start">▶ Start</button>
+            <button class="btn btn-warning" id="timer-stop" disabled>⏸ Stop</button>
+            <button class="btn btn-secondary" id="timer-reset">↺ Reset</button>
+          </div>
+        </section>
+
+        <!-- TO-DO LIST -->
+        <section class="card todo-section" aria-label="To-Do List">
+          <h2 class="section-title">✅ To-Do List</h2>
+
+          <!-- Add task input -->
+          <div class="todo-input-row">
+            <input
+              type="text"
+              id="todo-input"
+              class="input-field"
+              placeholder="Add a new task…"
+              maxlength="120"
+              aria-label="New task"
+            />
+            <button class="btn btn-primary" id="todo-add-btn">Add</button>
+          </div>
+          <p class="error-msg hidden" id="todo-error" role="alert"></p>
+
+          <!-- Task list -->
+          <ul class="task-list" id="task-list" aria-label="Tasks">
+            <!-- Tasks rendered by JS -->
+          </ul>
+          <p class="empty-msg" id="todo-empty">No tasks yet. Add one above! 🎉</p>
+        </section>
+
+      </div><!-- /.middle-row -->
+
+      <!-- ═══════════════════════════════════════
+           QUICK LINKS
+      ═══════════════════════════════════════ -->
+      <section class="card links-section" aria-label="Quick Links">
+        <h2 class="section-title">🔗 Quick Links</h2>
+
+        <!-- Add link inputs -->
+        <div class="links-input-row">
+          <input
+            type="text"
+            id="link-name-input"
+            class="input-field"
+            placeholder="Site name…"
+            maxlength="40"
+            aria-label="Website name"
+          />
+          <input
+            type="url"
+            id="link-url-input"
+            class="input-field"
+            placeholder="https://example.com"
+            maxlength="300"
+            aria-label="Website URL"
+          />
+          <button class="btn btn-primary" id="link-add-btn">Add Link</button>
+        </div>
+        <p class="error-msg hidden" id="link-error" role="alert"></p>
+
+        <!-- Link cards -->
+        <div class="links-grid" id="links-grid" aria-label="Saved links">
+          <!-- Links rendered by JS -->
+        </div>
+        <p class="empty-msg" id="links-empty">No links saved yet. Add one above! 🌐</p>
+      </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════ -->
+    <footer class="app-footer">
+      <p>Built for Coding Camp · December 2026</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
